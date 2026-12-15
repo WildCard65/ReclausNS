@@ -1,8 +1,10 @@
 set(SOURCE_FILES
     src/run.cpp
+    src/error_state.cpp
 )
 
 set(HEADER_FILES
+    src/headers/error_state.hpp
 )
 
 add_executable(daemon)
@@ -24,6 +26,7 @@ set_target_properties(daemon PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY_RELEASE bin
 )
 target_sources(daemon PRIVATE ${SOURCE_FILES}
+    PRIVATE FILE_SET headers TYPE HEADERS BASE_DIRS src/headers "${CMAKE_CURRENT_BINARY_DIR}/headers" FILES ${HEADER_FILES}
 )
 target_compile_definitions(daemon PRIVATE "$<IF:$<CONFIG:Debug>,DEBUG;_DEBUG,NDEBUG>" "$<$<BOOL:${WIN32}>:UNICODE;_UNICODE>")
 
