@@ -1,10 +1,12 @@
 set(SOURCE_FILES
     src/run.cpp
     src/error_state.cpp
+    src/daemon.cpp
 )
 
 set(HEADER_FILES
     src/headers/error_state.hpp
+    src/headers/daemon.hpp
 )
 
 add_executable(daemon)

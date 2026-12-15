@@ -3,31 +3,31 @@
 
 #include <stdlib.h>
 
-namespace reclausns
+namespace reclausns::error
 {
-    enum class error_code
+    enum class code
     {
         none = 0
     };
 
-    class runtime_error
+    class state
     {
     private:
         static constexpr size_t messageLength = 512u;
 
     public:
-        constexpr runtime_error() noexcept : _code{error_code::none}, _message{'\0'} {}
-        ~runtime_error() noexcept = default;
+        constexpr state() noexcept : _code{code::none}, _message{'\0'} {}
+        ~state() noexcept = default;
 
     public:
-        void set(error_code code, const char *format, ...) noexcept;
+        void set(code code, const char *format, ...) noexcept;
 
     public:
-        error_code get_code() const noexcept { return _code; }
+        code get_code() const noexcept { return _code; }
         const char *get_message() const noexcept { return _message; }
 
     private:
-        error_code _code;
+        code _code;
         char _message[messageLength];
     };
 }

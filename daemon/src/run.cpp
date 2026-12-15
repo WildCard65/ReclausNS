@@ -1,4 +1,6 @@
-#include "error_state.hpp"
+#include "daemon.hpp"
+
+reclausns::daemon daemon;
 
 #ifdef WIN32
 int wmain(int argc, wchar_t* argv[])
@@ -6,5 +8,5 @@ int wmain(int argc, wchar_t* argv[])
 int main(int argc, char* argv[])
 #endif
 {
-    return static_cast<int>(reclausns::error_code::none);
+    return daemon.run();
 }
