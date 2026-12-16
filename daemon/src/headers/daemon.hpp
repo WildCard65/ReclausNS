@@ -1,20 +1,18 @@
 #ifndef __RECLAUSNS_DAEMON_HPP__
 #define __RECLAUSNS_DAEMON_HPP__
 
-#include "error_state.hpp"
+#include "error.hpp"
 
 namespace reclausns
 {
     class daemon
     {
     public:
-        constexpr daemon() noexcept : _error() {}
+        constexpr daemon() noexcept {}
 
     public:
-        int run() noexcept;
-
-    private:
-        error::state _error;
+        void run(error &error) noexcept;
+        void load_config(int argc, char **argv, error &error) noexcept;
     };
 }
 

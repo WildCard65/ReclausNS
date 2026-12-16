@@ -1,0 +1,8 @@
+#ifndef __RECLAUSNS_CONFIG_HPP__
+#define __RECLAUSNS_CONFIG_HPP__
+
+#cmakedefine HAVE_ALIGNED_ALLOC        1
+#cmakedefine HAVE__ALIGNED_MALLOC      1
+#cmakedefine HAVE__ALIGNED_FREE        1
+
+#endif /** __RECLAUSNS_CONFIG_HPP__ */

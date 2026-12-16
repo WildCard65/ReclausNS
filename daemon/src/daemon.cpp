@@ -1,6 +1,10 @@
 #include "daemon.hpp"
 
-int reclausns::daemon::run() noexcept
+void reclausns::daemon::run(error &error) noexcept
 {
-    return static_cast<int>(this->_error.get_code());
+}
+
+void reclausns::daemon::load_config(int argc, char **argv, error &error) noexcept
+{
+    error.set_code(error::codes::bad_config, "TODO: Implement loading configuration code");
 }
