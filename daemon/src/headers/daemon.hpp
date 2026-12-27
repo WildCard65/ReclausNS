@@ -12,7 +12,6 @@ namespace reclausns
 
     public:
         void run(error &error) noexcept;
-        void load_config(int argc, char **argv, error &error) noexcept;
     };
 }
 

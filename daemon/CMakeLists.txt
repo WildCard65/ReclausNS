@@ -1,19 +1,27 @@
 include(CMakePushCheckState)
 include(CheckFunctionExists)
 
-set(SOURCE_FILES
+set(APP_CONFIG_PATH "${CMAKE_CURRENT_BINARY_DIR}/headers/config.hpp")
+set(CXX_CONFIG_PATH "${CMAKE_CURRENT_BINARY_DIR}/headers/cxx/config.hpp")
+
+set(APP_SOURCE_FILES
     run.cpp
     src/error.cpp
     src/daemon.cpp
-    cxx/alloc.cpp
 )
 
-set(CONFIG_PATH "${CMAKE_CURRENT_BINARY_DIR}/headers/config.hpp")
-set(HEADER_FILES
+set(APP_HEADER_FILES
     src/headers/error.hpp
     src/headers/daemon.hpp
-    "${CONFIG_PATH}"
-    cxx/headers/alloc.hpp
+    "${APP_CONFIG_PATH}"
+)
+
+set(CXX_SOURCE_FILES
+        src/cxx/alloc.cpp
+)
+
+set(CXX_HEADER_FILES
+    "${CXX_CONFIG_PATH}"
 )
 
 cmake_push_check_state(RESET)
@@ -27,7 +35,8 @@ endif()
 check_function_exists(posix_memalign HAVE_POSIX_MEMALIGN)
 cmake_pop_check_state()
 
-configure_file(src/headers/config.hpp.in "${CONFIG_PATH}")
+configure_file(src/headers/config.hpp.in "${APP_CONFIG_PATH}")
+configure_file(src/headers/cxx/config.hpp.in "${CXX_CONFIG_PATH}")
 
 add_executable(daemon)
 set_target_properties(daemon PROPERTIES
@@ -47,8 +56,8 @@ set_target_properties(daemon PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO "$<CONFIG>/bin"
     RUNTIME_OUTPUT_DIRECTORY_RELEASE bin
 )
-target_sources(daemon PRIVATE ${SOURCE_FILES}
-    PRIVATE FILE_SET headers TYPE HEADERS BASE_DIRS src/headers cxx/headers "${CMAKE_CURRENT_BINARY_DIR}/headers" FILES ${HEADER_FILES}
+target_sources(daemon PRIVATE ${APP_SOURCE_FILES} ${CXX_SOURCE_FILES}
+    PRIVATE FILE_SET headers TYPE HEADERS BASE_DIRS src/headers "${CMAKE_CURRENT_BINARY_DIR}/headers" FILES ${APP_HEADER_FILES} ${CXX_HEADER_FILES}
 )
 target_compile_definitions(daemon PRIVATE "$<IF:$<CONFIG:Debug>,DEBUG;_DEBUG,NDEBUG>" "$<$<BOOL:${WIN32}>:UNICODE;_UNICODE>")
 
