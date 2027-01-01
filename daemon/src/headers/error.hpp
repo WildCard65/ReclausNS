@@ -1,14 +1,14 @@
 #ifndef __RECLAUSNS_ERROR_STATE_HPP__
 #define __RECLAUSNS_ERROR_STATE_HPP__
 
-#include <stdlib.h>
+#include <cstdlib>
 
 namespace reclausns
 {
     class error
     {
     private:
-        static constexpr size_t max_length = 512u;
+        static constexpr std::size_t max_length = 512u;
 
     public:
         enum class codes
