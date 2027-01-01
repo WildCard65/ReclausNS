@@ -47,7 +47,7 @@ static size_t clamp_to_multiple(std::size_t value, std::size_t multiple) noexcep
     return (value + mask) & ~mask;
 }
 
-static void *do_allocation(std::size_t bytes, std::size_t alignment) noexcept
+[[nodiscard]] static void *do_allocation(std::size_t bytes, std::size_t alignment) noexcept
 {
     alignment = as_pow_of_two(alignment);
     if (!alignment)
@@ -71,17 +71,17 @@ static void *do_allocation(std::size_t bytes, std::size_t alignment) noexcept
     }
 }
 
-void *operator new(std::size_t n) { return do_allocation(n, default_align); }
-void *operator new[](std::size_t n) { return do_allocation(n, default_align); }
+[[nodiscard]] void *operator new(std::size_t n) { return do_allocation(n, default_align); }
+[[nodiscard]] void *operator new[](std::size_t n) { return do_allocation(n, default_align); }
 
-void *operator new(std::size_t n, std::align_val_t al) { return do_allocation(n, static_cast<std::size_t>(al)); }
-void *operator new[](std::size_t n, std::align_val_t al) { return do_allocation(n, static_cast<std::size_t>(al)); }
+[[nodiscard]] void *operator new(std::size_t n, std::align_val_t al) { return do_allocation(n, static_cast<std::size_t>(al)); }
+[[nodiscard]] void *operator new[](std::size_t n, std::align_val_t al) { return do_allocation(n, static_cast<std::size_t>(al)); }
 
-void *operator new(std::size_t n, const std::nothrow_t &) noexcept { return do_allocation(n, default_align); }
-void *operator new[](std::size_t n, const std::nothrow_t &) noexcept { return do_allocation(n, default_align); }
+[[nodiscard]] void *operator new(std::size_t n, const std::nothrow_t &) noexcept { return do_allocation(n, default_align); }
+[[nodiscard]] void *operator new[](std::size_t n, const std::nothrow_t &) noexcept { return do_allocation(n, default_align); }
 
-void *operator new(std::size_t n, std::align_val_t al, const std::nothrow_t &) noexcept { return do_allocation(n, static_cast<std::size_t>(al)); }
-void *operator new[](std::size_t n, std::align_val_t al, const std::nothrow_t &) noexcept { return do_allocation(n, static_cast<std::size_t>(al)); }
+[[nodiscard]] void *operator new(std::size_t n, std::align_val_t al, const std::nothrow_t &) noexcept { return do_allocation(n, static_cast<std::size_t>(al)); }
+[[nodiscard]] void *operator new[](std::size_t n, std::align_val_t al, const std::nothrow_t &) noexcept { return do_allocation(n, static_cast<std::size_t>(al)); }
 
 // ---- delete ----
 void operator delete(void *p) noexcept { mi_free_sized(p, 0); }

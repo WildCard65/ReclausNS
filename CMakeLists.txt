@@ -22,7 +22,7 @@ set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 set(CMAKE_BUILD_RPATH_USE_ORIGIN TRUE)
 
 if(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "GNU")
-    add_compile_options(-fno-rtti -fno-exceptions)
+    add_compile_options(-fno-exceptions)
 endif()
 
 # Mimalloc options

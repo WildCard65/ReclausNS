@@ -19,6 +19,7 @@ set(CXX_SOURCE_FILES
 
 set(CXX_HEADER_FILES
     "${CXX_CONFIG_PATH}"
+    src/headers/cxx/string_literal.hpp
 )
 
 configure_file(src/headers/config.hpp.in "${APP_CONFIG_PATH}")
@@ -47,3 +48,7 @@ target_sources(daemon PRIVATE ${APP_SOURCE_FILES} ${CXX_SOURCE_FILES}
 )
 target_compile_definitions(daemon PRIVATE "$<IF:$<CONFIG:Debug>,DEBUG;_DEBUG,NDEBUG>" "$<$<BOOL:${WIN32}>:UNICODE;_UNICODE>")
 target_link_libraries(daemon PRIVATE mimalloc-static)
+
+if(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "GNU")
+    target_compile_options(daemon PRIVATE -fno-rtti)
+endif()
